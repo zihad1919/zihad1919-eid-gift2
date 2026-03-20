@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Moon Sighting - Premium Vibe 🌙</title>
+    <style>
+        /* --- গুগলের জোস জোস ফন্ট --- */
+        @import url('https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+
+        :root {
+            --night-bg: #0b0d17;
+            --moon-glow: #f6edbd;
+            --neon-blue: #00e5ff;
+            --neon-purple: #b300ff;
+            --text-main: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #020111 0%, #20124d 100%);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            font-family: 'Anek Bangla', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-main);
+        }
+
+        /* --- রাতের আকাশ ও তারা --- */
+        .stars {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+            opacity: 0.6;
+            animation: twinkle 4s infinite alternate;
+            z-index: 1;
+        }
+
+        /* --- ঈদের চাঁদ --- */
+        #moon-container {
+            position: absolute;
+            bottom: -300px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: all 2.5s cubic-bezier(0.25, 1, 0.5, 1);
+            z-index: 5;
+            filter: drop-shadow(0 0 50px rgba(246, 237, 189, 0.8));
+        }
+
+        .moon {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: transparent;
+            box-shadow: inset -25px -15px 0 0 var(--moon-glow);
+            transform: rotate(15deg);
+        }
+
+        #moon-container.rise {
+            bottom: 50%;
+            transform: translate(-50%, 50%) scale(1.5);
+        }
+
+        /* --- মেইন কন্টেন্ট --- */
+        .ui-layer {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+            padding: 30px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: transparent;
+            -webkit-text-stroke: 1px var(--neon-blue);
+            text-shadow: 0 0 15px var(--neon-blue);
+            margin-bottom: 10px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease 1s;
+        }
+
+        .hero-title.show {
+            opacity: 1;
+            transform: translateY(0);
+            color: #fff;
+        }
+
+        .lyrics {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            color: #d1d1d1;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            opacity: 0;
+            transition: opacity 1.5s ease 1.5s;
+        }
+
+        .lyrics.show { opacity: 1; }
+
+        .action-btn {
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-blue));
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-family: 'Anek Bangla', sans-serif;
+            font-weight: 700;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+            transition: 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 20;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 0 30px rgba(179, 0, 255, 0.8);
+        }
+
+        #wish-section {
+            display: none;
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 1s forwards;
+        }
+
+        .cool-input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: transparent;
+            border: 2px dashed var(--neon-purple);
+            border-radius: 15px;
+            color: #fff;
+            font-size: 1.2rem;
+            text-align: center;
+            outline: none;
+            font-family: 'Anek Bangla', sans-serif;
+        }
+
+        .cool-input:focus {
+            border-style: solid;
+            border-color: var(--neon-blue);
+        }
+
+        /* --- দোস্ত, এখানে কালার সাদা (#ffffff) করে দিছি যাতে চাঁদের গ্লো তেও ফুটে ওঠে --- */
+        .final-message {
+            font-size: 1.4rem;
+            color: #ffffff; 
+            line-height: 1.6;
+            margin-top: 20px;
+            display: none;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5); /* একটু শ্যাডো দিছি যাতে ব্যাকগ্রাউন্ডে ভালো দেখায় */
+        }
+
+        @keyframes twinkle { 0% { opacity: 0.4; } 100% { opacity: 0.9; } }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        
+        .shooting-star {
+            position: absolute;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,1), transparent);
+            top: 20%;
+            left: -100px;
+            animation: shoot 5s infinite linear;
+            transform: rotate(-45deg);
+            z-index: 2;
+        }
+
+        @keyframes shoot {
+            0% { left: 120%; top: -20%; }
+            100% { left: -20%; top: 120%; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="eidMusic" src="https://files.catbox.moe/j8z7gu.mp3" preload="auto" loop></audio>
+
+    <div class="stars"></div>
+    <div class="shooting-star"></div>
+
+    <div id="moon-container">
+        <div class="moon"></div>
+    </div>
+
+    <div class="ui-layer">
+        
+        <button id="searchMoonBtn" class="action-btn" onclick="revealMoon()">টেলিস্কোপে চাঁদ খুঁজুন 🔭</button>
+        
+        <h1 id="mainTitle" class="hero-title">ঈদের চাঁদ উঠেছে! 🌙</h1>
+        <p id="subLyrics" class="lyrics">"ও মন রমজানের ওই রোজার শেষে এলো খুশির ঈদ..."</p>
+
+        <div id="wish-section">
+            <input type="text" id="nameInput" class="cool-input" placeholder="আপনার নাম লিখুন 😉 📝" autocomplete="off">
+            <button class="action-btn" style="font-size: 1.1rem; padding: 10px 30px;" onclick="showFinalWish()">ম্যাজিক করুন💥</button>
+            
+            <div id="finalOutput" class="final-message"></div>
+        </div>
+    </div>
+
+    <script>
+        function revealMoon() {
+            document.getElementById('moon-container').classList.add('rise');
+            document.getElementById('searchMoonBtn').style.display = 'none';
+            document.getElementById('mainTitle').classList.add('show');
+            document.getElementById('subLyrics').classList.add('show');
+            
+            setTimeout(() => {
+                document.getElementById('wish-section').style.display = 'block';
+            }, 3000);
+
+            let music = document.getElementById('eidMusic');
+            music.play().catch(e => console.log("Boss, click anywhere to play audio!"));
+        }
+
+        function showFinalWish() {
+            const name = document.getElementById('nameInput').value;
+            if (name.trim() === "") {
+                alert("আরেহ! নাম না লিখলে উইশ করব কাকে? 🤣");
+                return;
+            }
+
+            const output = document.getElementById('finalOutput');
+            output.style.display = 'block';
+            
+            // দোস্ত, এখানে সব টেক্সট কালার সাদা করে দিছি!
+            output.innerHTML = `
+                আকাশে উঠেছে বাঁকা চাঁদ, <br>
+                খুশিতে ভরে উঠুক <b style="color: var(--neon-blue);">${name}</b>-এর প্রতিটা রাত! ✨<br>
+                <span style="color: #ff007a; font-weight: bold; font-size: 1.8rem; display: block; margin-top: 15px;">ঈদ মোবারক! 🤍</span>
+               Created by ZIHAD <br>  
+                <small style="color: #d1d1d1; font-size: 1rem;">সালামিটা নগদ এ পাঠায় দিয়েন কিন্তু ! 😉💸🤪</small>
+            `;
+            
+            document.getElementById('nameInput').style.display = 'none';
+            // Event target handle করার জন্য নিচের লাইনটা আপডেট করলাম
+            const btn = document.querySelector('#wish-section .action-btn:last-of-type');
+            if(btn) btn.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
